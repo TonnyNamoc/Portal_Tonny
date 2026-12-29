@@ -51,8 +51,8 @@ export default function App() {
       <main>
         <Hero listo={listo} />
         <Perfil />
-        <Proyectos />
         <WebsShanty />
+        <Proyectos />
         <Habilidades />
         <SobreMi />
         <Certificados />

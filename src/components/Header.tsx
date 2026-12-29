@@ -9,6 +9,7 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [activa, setActiva] = useState('inicio')
   const [encendidos, setEncendidos] = useState(1)
+  const [oculto, setOculto] = useState(false)
 
   // Progreso global: los escalones del monograma se encienden al bajar
   useEffect(() => {
@@ -19,6 +20,19 @@ export default function Header() {
       onUpdate: (self) => setEncendidos(1 + Math.round(self.progress * 3)),
     })
     return () => st.kill()
+  }, [])
+
+  // En celular la cabecera se esconde al bajar, para no cruzarse con los textos, y vuelve al subir
+  useEffect(() => {
+    let previo = window.scrollY
+    const alMover = () => {
+      const y = window.scrollY
+      if (Math.abs(y - previo) < 8) return
+      setOculto(y > previo && y > 80)
+      previo = y
+    }
+    window.addEventListener('scroll', alMover, { passive: true })
+    return () => window.removeEventListener('scroll', alMover)
   }, [])
 
   // Sección activa según el scroll
@@ -52,7 +66,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="header gutter">
+      <header className={`header gutter ${oculto ? 'is-oculto' : ''}`}>
         <a href="#inicio" onClick={ir('inicio')} aria-label="Ir al inicio" className="justify-self-start">
           <Monograma size={38} encendidos={encendidos} />
         </a>
@@ -65,7 +79,7 @@ export default function Header() {
           </span>
         </span>
         <div className="flex items-center gap-5 justify-self-end">
-          <ModoSelector className="hidden sm:inline-flex" />
+          <ModoSelector className="modo-cabecera" />
           <button
           className="burger"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}

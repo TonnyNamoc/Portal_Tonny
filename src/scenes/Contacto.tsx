@@ -105,11 +105,14 @@ export default function Contacto() {
             </span>
           </h2>
           <p className="max-w-[34ch] text-xl leading-snug text-cal md:text-2xl">
-            Si tienes una vacante o un proyecto donde pueda aportar, escríbeme.
+            Si tienes un proyecto, una idea o un puesto en tu equipo, cuéntame. Te respondo yo.
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a className="btn btn-grande" href={`mailto:${CONTACTO.correo}`}>
-              Escríbeme <span aria-hidden="true">→</span>
+            <a className="btn btn-grande" href={CONTACTO.whatsapp} target="_blank" rel="noreferrer">
+              Escríbeme por WhatsApp <span aria-hidden="true">→</span>
+            </a>
+            <a className="enlace-linea" href={`mailto:${CONTACTO.correo}`}>
+              Correo
             </a>
             <a className="enlace-linea" href={CONTACTO.cv} download>
               Descargar CV <span className="mono text-[11px] text-niebla">PDF</span>

@@ -88,8 +88,8 @@ export default function Perfil() {
           ))}
         </p>
         <p className="perfil-meta relative z-30 max-w-[52ch] text-niebla text-lg">
-          Estudiante de Diseño y Desarrollo de Software con experiencia práctica en entornos reales. Orientado al detalle,
-          comprometido con la calidad y construyendo proyectos web y de escritorio de punta a punta.
+          Egresado de Diseño y Desarrollo de Software de TECSUP, con experiencia práctica en entornos reales. Me fijo en los
+          detalles, cumplo con la calidad y construyo proyectos web y de escritorio de punta a punta.
         </p>
       </div>
     </section>

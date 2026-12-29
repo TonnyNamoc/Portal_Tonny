@@ -38,7 +38,7 @@ export default function Habilidades() {
           scrollTrigger: {
             trigger: '.hab-stage',
             start: 'top top',
-            end: `+=${(items.length - 1) * 70}%`,
+            end: `+=${(items.length - 1) * 32}%`,
             pin: true,
             scrub: 0.5,
             onUpdate: (self) => setActiva(Math.round(self.progress * (items.length - 1))),
