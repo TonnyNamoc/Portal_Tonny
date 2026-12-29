@@ -7,6 +7,7 @@ import BotonAnimaciones from './components/BotonAnimaciones'
 import Hero from './scenes/Hero'
 import Perfil from './scenes/Perfil'
 import Proyectos from './scenes/Proyectos'
+import Recorridos from './scenes/Recorridos'
 import WebsShanty from './scenes/WebsShanty'
 import Habilidades from './scenes/Habilidades'
 import SobreMi from './scenes/SobreMi'
@@ -51,6 +52,7 @@ export default function App() {
       <main>
         <Hero listo={listo} />
         <Perfil />
+        <Recorridos />
         <WebsShanty />
         <Proyectos />
         <Habilidades />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Maqueta de un piso inventado, dibujada en isométrico con SVG (sin librerías 3D, para que cargue al instante).
@@ -142,10 +142,24 @@ export default function Maqueta() {
   const [abierto, setAbierto] = useState(false)
   const [activo, setActivo] = useState<string | null>(null)
 
-  // Se abre sola una vez, cuando la visita ya vio el edificio completo
+  const figura = useRef<HTMLElement>(null)
+
+  // Se abre sola una vez, poco después de entrar en pantalla: primero se ve el edificio completo
   useEffect(() => {
-    const t = window.setTimeout(() => setAbierto(true), 1300)
-    return () => window.clearTimeout(t)
+    let t = 0
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        t = window.setTimeout(() => setAbierto(true), 1300)
+      },
+      { threshold: 0.3 }
+    )
+    io.observe(figura.current!)
+    return () => {
+      io.disconnect()
+      window.clearTimeout(t)
+    }
   }, [])
 
   const elegir = (id: string) => {
@@ -155,9 +169,9 @@ export default function Maqueta() {
   const ambiente = AMBIENTES.find((a) => a.id === activo)
 
   return (
-    <figure className={`maqueta ${abierto ? 'esta-abierta' : ''}`}>
+    <figure ref={figura} className={`maqueta ${abierto ? 'esta-abierta' : ''}`}>
       <svg viewBox="-345 -170 710 760" role="img" aria-label="Maqueta de un edificio de muestra: el piso superior se levanta y se ve un departamento amoblado de dos dormitorios">
-        <polygon points={poli([-0.6, -0.6, -ALTO * 2], [10.7, -0.6, -ALTO * 2], [10.7, 9.7, -ALTO * 2], [-0.6, 9.7, -ALTO * 2])} fill="#1a1714" opacity="0.07" />
+        <polygon points={poli([-0.6, -0.6, -ALTO * 2], [10.7, -0.6, -ALTO * 2], [10.7, 9.7, -ALTO * 2], [-0.6, 9.7, -ALTO * 2])} fill="#000" opacity="0.1" />
         <Fachada z={-ALTO * 2} />
         <Fachada z={-ALTO} />
 
@@ -207,7 +221,7 @@ export default function Maqueta() {
               <strong>{ambiente.nombre}.</strong> {ambiente.nota}.
             </>
           ) : (
-            'Edificio de muestra. Toquen un ambiente para verlo.'
+            'Edificio de muestra. Se puede tocar cada ambiente.'
           )}
         </p>
         <div className="maqueta-botones">

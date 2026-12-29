@@ -3,6 +3,7 @@
 export const SECCIONES = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'perfil', label: 'Perfil' },
+  { id: 'recorridos', label: 'Recorridos 3D' },
   { id: 'webs', label: 'Webs' },
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'habilidades', label: 'Habilidades' },
