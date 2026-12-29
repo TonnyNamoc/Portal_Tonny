@@ -1,0 +1,356 @@
+/* Página para inmobiliarias: el papel marfil y la tinta del modo Gala, sin dependencias del portafolio. */
+:root {
+  --papel: #f5f0e7;
+  --tinta: #1a1714;
+  --gris: #655d52;
+  --oro: #8c692e;
+  --oro-claro: #c4a46c;
+  --linea: rgba(26, 23, 20, 0.16);
+  --serifa: 'Cormorant Garamond', 'Iowan Old Style', 'Times New Roman', serif;
+  --texto: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --suave: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 18px/1.6 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+:is(a, button):focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serifa);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(46px, 5.6vw, 86px);
+}
+h2 {
+  font-size: clamp(38px, 4.2vw, 62px);
+}
+h3 {
+  font-size: 34px;
+}
+p {
+  text-wrap: pretty;
+}
+.ancho {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 22px;
+  font-size: 16px;
+}
+.marca {
+  font: 600 26px/1 var(--serifa);
+  text-decoration: none;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 26px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+.boton:hover {
+  background: var(--oro);
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 32px;
+  padding-bottom: 72px;
+}
+.portada-texto {
+  display: grid;
+  justify-items: start;
+  gap: 28px;
+}
+.portada-texto p {
+  max-width: 42ch;
+  color: var(--gris);
+  font-size: 20px;
+}
+
+/* ---------- Maqueta ---------- */
+.maqueta svg {
+  width: 100%;
+  height: auto;
+  max-height: min(70svh, 680px);
+  overflow: visible;
+}
+.maqueta-techo {
+  transition: transform 1.5s var(--suave), opacity 0.7s ease 0.25s, visibility 0s;
+}
+.esta-abierta .maqueta-techo {
+  transform: translateY(-190px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 1.5s var(--suave), opacity 0.7s ease 0.25s, visibility 0s linear 1s;
+}
+.ambiente {
+  cursor: pointer;
+  transition: fill 0.3s;
+}
+.maqueta figcaption {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  margin-top: 8px;
+  text-align: center;
+}
+.maqueta-nota {
+  min-height: 1.6em;
+  font-size: 16px;
+  color: var(--gris);
+}
+.maqueta-nota strong {
+  color: var(--tinta);
+}
+.maqueta-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.maqueta-botones button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--linea);
+  background: none;
+  color: var(--tinta);
+  font: 400 15px/1.2 var(--texto);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.maqueta-botones button:hover {
+  border-color: var(--tinta);
+}
+.maqueta-botones button[aria-pressed='true'] {
+  background: #e2b04a;
+  border-color: #e2b04a;
+}
+.maqueta-botones .maqueta-abrir {
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+/* ---------- Lo que ofrezco ---------- */
+.tinta {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.ofrezco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 56px;
+  padding-block: 104px;
+}
+.ofrezco article {
+  display: grid;
+  gap: 10px;
+  padding-block: 30px;
+  border-top: 1px solid rgba(245, 240, 231, 0.2);
+}
+.ofrezco article:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ofrezco h3 {
+  color: var(--oro-claro);
+}
+.ofrezco article p {
+  max-width: 56ch;
+  color: #d4ccbd;
+}
+
+/* ---------- Webs ---------- */
+.webs {
+  display: grid;
+  gap: 44px;
+  padding-block: 104px;
+}
+.webs-intro {
+  display: grid;
+  gap: 14px;
+}
+.webs-intro p {
+  color: var(--gris);
+}
+.webs-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.webs-lista a {
+  display: grid;
+  gap: 14px;
+  text-decoration: none;
+}
+.webs-lista img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+}
+.webs-lista span {
+  color: var(--gris);
+}
+.webs-lista strong {
+  margin-right: 8px;
+  color: var(--tinta);
+  font-weight: 700;
+}
+.webs-lista a:hover strong {
+  text-decoration: underline;
+}
+
+/* ---------- Quién soy ---------- */
+.yo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: end;
+  gap: 64px;
+  border-bottom: 1px solid var(--linea);
+}
+.yo > img {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  object-position: bottom;
+  /* La silueta original es azul noche; aquí va en tinta */
+  filter: grayscale(1) brightness(0.72);
+}
+.yo > div {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  padding-bottom: 72px;
+}
+.yo p {
+  max-width: 56ch;
+}
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  font-size: 16px;
+}
+.pie {
+  padding-block: 26px;
+  font-size: 15px;
+  color: var(--gris);
+}
+.whatsapp-fijo {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .portada,
+  .ofrezco,
+  .yo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portada {
+    padding-top: 12px;
+    padding-bottom: 56px;
+  }
+  .portada-texto {
+    gap: 20px;
+  }
+  .portada-texto p {
+    font-size: 18px;
+  }
+  .maqueta svg {
+    max-height: 56svh;
+  }
+  .ofrezco,
+  .webs {
+    padding-block: 72px;
+  }
+  .ofrezco {
+    gap: 40px;
+  }
+  .webs-lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .yo {
+    gap: 40px;
+  }
+  .yo > div {
+    order: -1;
+    padding-bottom: 0;
+  }
+  .yo > img {
+    max-height: 340px;
+  }
+  .pie {
+    padding-bottom: 92px;
+  }
+  .whatsapp-fijo.se-ve {
+    position: fixed;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #1f7a4d;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(26, 23, 20, 0.28);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maqueta-techo,
+  .esta-abierta .maqueta-techo {
+    transition: none;
+  }
+}
