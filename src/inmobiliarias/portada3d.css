@@ -1,0 +1,83 @@
+/* Portada del recorrido 3D. La usan /inmobiliarias y el portafolio (modos Cine y Gala). */
+.portada-3d {
+  --p3d-texto: var(--cal, #1a1714);
+  --p3d-suave: var(--niebla, #655d52);
+  display: grid;
+  gap: 14px;
+}
+.portada-3d-marco {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.portada-3d-marco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 1.4s ease;
+}
+.portada-3d-marco img + img {
+  opacity: 0;
+}
+.portada-3d.esta-abierta img + img {
+  opacity: 1;
+}
+/* Al pasar el cursor vuelve a verse el edificio */
+@media (hover: hover) {
+  .portada-3d.esta-abierta .portada-3d-marco:hover img + img {
+    opacity: 0;
+  }
+}
+.portada-3d-entrar {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: #1a1714;
+  color: #f5f0e7;
+  font: 500 16px/1.2 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+.portada-3d-marco:hover .portada-3d-entrar {
+  background: #8c692e;
+}
+.portada-3d figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--p3d-suave);
+}
+.portada-3d figcaption span {
+  flex: 0 1 auto;
+  margin-right: 2px;
+}
+.portada-3d figcaption a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--p3d-texto) 26%, transparent);
+  color: var(--p3d-texto);
+  text-decoration: none;
+}
+.portada-3d figcaption a:hover {
+  border-color: var(--p3d-texto);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portada-3d-marco img {
+    transition: none;
+  }
+}
+@media (max-width: 639px) {
+  .portada-3d figcaption span {
+    flex-basis: 100%;
+  }
+}

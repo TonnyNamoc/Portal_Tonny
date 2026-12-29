@@ -1,9 +1,8 @@
-import Maqueta from '../inmobiliarias/Maqueta'
-import '../inmobiliarias/maqueta.css'
+import PortadaRecorrido from '../inmobiliarias/PortadaRecorrido'
+import '../inmobiliarias/portada3d.css'
 
 /**
- * Escena 3 · noche. Un edificio de muestra que se abre al llegar: el techo se levanta y se ve el departamento.
- * Es la misma maqueta de /inmobiliarias, vestida con los colores del modo que esté activo.
+ * Escena 3 · noche. Un edificio de muestra en 3D. La portada muestra el edificio y el piso sin techo; el recorrido completo vive en /recorrido.
  */
 export default function Recorridos() {
   return (
@@ -15,14 +14,14 @@ export default function Recorridos() {
             Entra antes de que <span style={{ color: 'var(--totora)' }}>exista</span>
           </h2>
           <p className="max-w-[42ch] text-lg text-niebla">
-            Convierto planos en departamentos que se pueden recorrer desde el celular. Este edificio es inventado: toca un ambiente
-            para verlo.
+            Convierto planos en departamentos que se pueden recorrer desde el celular. Este edificio es inventado: entra y camina
+            por dentro.
           </p>
           <a className="btn" href="/inmobiliarias/">
             Ver para inmobiliarias <span aria-hidden="true">→</span>
           </a>
         </div>
-        <Maqueta />
+        <PortadaRecorrido volver="/" />
       </div>
     </section>
   )

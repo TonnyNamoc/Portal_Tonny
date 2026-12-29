@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONTACTO, WEBS } from '../lib/data'
-import Maqueta from './Maqueta'
+import PortadaRecorrido from './PortadaRecorrido'
 
 const MENSAJE = 'Hola Tonny, vi tu página de recorridos 3D para inmobiliarias. Quisiera conversar sobre un proyecto.'
 const WHATSAPP = `${CONTACTO.whatsapp}?text=${encodeURIComponent(MENSAJE)}`
@@ -61,7 +61,7 @@ export default function Pagina() {
               <IconoWhatsApp /> Conversemos por WhatsApp
             </a>
           </div>
-          <Maqueta />
+          <PortadaRecorrido volver="/inmobiliarias/" />
         </section>
 
         <section className="tinta">
