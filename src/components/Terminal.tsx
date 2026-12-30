@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { APRENDIENDO, CERTIFICADOS, CONTACTO, HABILIDADES, PROYECTOS, SECCIONES } from '../lib/data'
+import { APRENDIENDO, CERTIFICADOS, CONTACTO, HABILIDADES, PROYECTOS_VISIBLES, SECCIONES, WEBS } from '../lib/data'
 import { abrirSala } from './SalaEdicion'
 import { gsap, prefersReducedMotion, scrollToId, stopScroll } from '../lib/motion'
 
@@ -14,7 +14,7 @@ const AYUDA = `Comandos:
   help           muestra esta ayuda
   sobre          quién soy
   proyectos      lista de proyectos
-  stack          tecnologías y dónde las usé
+  stack          tecnologías que manejo
   aprendiendo    lo que estoy estudiando
   certificados   cursos aprobados
   contacto       correo y teléfono
@@ -40,11 +40,13 @@ function ejecutar(entrada: string, cerrar: () => void): Linea[] | 'clear' {
       ]
     case 'proyectos':
     case 'ls':
-      return PROYECTOS.map((p) => ({
-        texto: `${p.titulo.padEnd(24)} ${p.stack.join(', ')}${p.codigoPrivado ? '   [privado]' : ''}`,
-      }))
+      return [
+        ...WEBS.map((w) => ({ texto: `${w.nombre.padEnd(24)} ${w.rubro}   ${w.url.replace('https://', '')}` })),
+        { texto: `${'Recorrido 3D'.padEnd(24)} Edificio de muestra   ${window.location.host}/recorrido/index.html` },
+        ...PROYECTOS_VISIBLES.map((p) => ({ texto: `${p.titulo.padEnd(24)} ${p.stack.join(', ')}` })),
+      ]
     case 'stack':
-      return HABILIDADES.map((h) => ({ texto: `${h.nombre.padEnd(13)} ${h.categoria.padEnd(25)} ${h.usadoEn.join(', ')}`.trimEnd() }))
+      return HABILIDADES.map((h) => ({ texto: `${h.nombre.padEnd(13)} ${h.categoria.padEnd(25)} ${h.detalles.join(', ')}`.trimEnd() }))
     case 'certificados':
       return CERTIFICADOS.map((c) => ({ texto: `${c.fecha.padEnd(12)} ${String(c.horas).padStart(2)} h  ${c.titulo}  · ${c.emisor}` }))
     case 'aprendiendo':

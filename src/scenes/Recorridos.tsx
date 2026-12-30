@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import Edificio from '../inmobiliarias/Edificio'
 import Pisos from '../inmobiliarias/Pisos'
+import { escena } from '../lib/data'
 import { gsap, MOV, prefersReducedMotion, ScrollTrigger } from '../lib/motion'
 import '../inmobiliarias/portada3d.css'
 
@@ -87,7 +88,7 @@ export default function Recorridos() {
 
   return (
     <section id="recorridos" ref={root} className={`mundo-noche escena-recorridos gutter ${quieto ? '' : 'con-scroll'}`}>
-      <span className="eyebrow escena-recorridos-etiqueta">Escena 03 · Recorridos 3D</span>
+      <span className="eyebrow escena-recorridos-etiqueta">Escena {escena('recorridos')} · Recorridos 3D</span>
 
       {quieto ? (
         <Edificio enlace={ENLACE} className="escena-recorridos-edificio" />

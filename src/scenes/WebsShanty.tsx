@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { WEBS } from '../lib/data'
+import { WEBS, escena } from '../lib/data'
 import { gsap, MOV, QUIETO } from '../lib/motion'
 
 /**
@@ -57,7 +57,7 @@ export default function WebsShanty() {
         className="webs-carril relative z-10 flex flex-col items-center gap-14 gutter py-28 lg:absolute lg:inset-y-0 lg:right-0 lg:w-max lg:flex-row-reverse lg:items-center lg:gap-[8vw] lg:py-0 lg:pl-[12vw] lg:pr-[8vw]"
       >
         <div className="webs-item grid max-w-[400px] gap-5 self-start lg:self-center">
-          <span className="eyebrow text-niebla">Escena 04 · Shanty Studios</span>
+          <span className="eyebrow text-niebla">Escena {escena('webs')} · Shanty Studios</span>
           <h2 className="display text-[clamp(56px,8vw,124px)] text-cal">
             Webs hechas con <br />
             <span style={{ color: 'var(--totora)' }}>Shanty Studios</span>

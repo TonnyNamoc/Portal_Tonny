@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import Panel from '../components/Panel'
 import ProyectoCard from '../components/ProyectoCard'
-import { CICLOS, CONTACTO, PROYECTOS } from '../lib/data'
+import { CICLOS, CONTACTO, escena, PROYECTOS_VISIBLES as PROYECTOS } from '../lib/data'
 import { gsap, MOV, QUIETO } from '../lib/motion'
 
 /**
@@ -60,7 +60,7 @@ export default function Proyectos() {
         className="proy-carril relative z-10 flex flex-col items-center gap-14 gutter py-28 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-[10vw] lg:py-0 lg:pl-[8vw] lg:pr-[12vw]"
       >
         <div className="proy-item grid max-w-[380px] gap-5 self-start lg:self-center">
-          <span className="eyebrow text-niebla">Escena 05 · Proyectos</span>
+          <span className="eyebrow text-niebla">Escena {escena('proyectos')} · Proyectos</span>
           <h2 className="display text-[clamp(64px,9vw,140px)] text-cal">
             Lo que <br />
             <span className="text-pacifico" style={{ color: 'var(--pacifico)' }}>

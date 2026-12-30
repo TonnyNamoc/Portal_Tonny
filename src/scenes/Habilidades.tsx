@@ -1,14 +1,16 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { APRENDIENDO, HABILIDADES } from '../lib/data'
+import { APRENDIENDO, HABILIDADES, PROYECTOS_VISIBLES } from '../lib/data'
 import LogoMarquee from '../components/LogoMarquee'
 import { gsap, MOV } from '../lib/motion'
 
 function UsadoEn({ en }: { en: string[] }) {
-  if (!en.length) return null
+  // Solo se nombran los proyectos que se pueden ver en la página
+  const visibles = en.filter((t) => PROYECTOS_VISIBLES.some((p) => p.titulo === t))
+  if (!visibles.length) return null
   return (
     <p className="mono text-xs leading-relaxed" style={{ color: 'var(--adobe-tinta)' }}>
       <span className="opacity-70">Usado en </span>
-      {en.join(' · ')}
+      {visibles.join(' · ')}
     </p>
   )
 }
