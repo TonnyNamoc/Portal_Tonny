@@ -6,8 +6,8 @@ import '../inmobiliarias/portada3d.css'
  */
 export default function Recorridos() {
   return (
-    <section id="recorridos" className="mundo-noche relative overflow-hidden gutter py-24 lg:py-28">
-      <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:min-h-[calc(100svh-14rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <section id="recorridos" className="mundo-noche relative overflow-hidden gutter py-24 lg:py-20">
+      <div className="mx-auto grid max-w-[1480px] items-center gap-10 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="grid justify-items-start gap-6">
           <span className="eyebrow text-niebla">Escena 03 · Recorridos 3D</span>
           <h2 className="display text-[clamp(56px,7.4vw,118px)] text-cal">
