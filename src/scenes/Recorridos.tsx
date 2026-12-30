@@ -1,27 +1,33 @@
-import PortadaRecorrido from '../inmobiliarias/PortadaRecorrido'
+import Edificio from '../inmobiliarias/Edificio'
+import Pisos from '../inmobiliarias/Pisos'
 import '../inmobiliarias/portada3d.css'
 
+const ENLACE = '/recorrido/index.html?volver=/'
+
 /**
- * Escena 3 · noche. Un edificio de muestra en 3D. La portada muestra el edificio y el piso sin techo; el recorrido completo vive en /recorrido.
+ * Escena 3 · a todo color. El edificio de muestra sale por detrás del título; el techo se levanta y deja ver el
+ * departamento. El recorrido completo vive en /recorrido.
  */
 export default function Recorridos() {
   return (
-    <section id="recorridos" className="mundo-noche relative overflow-hidden gutter py-24 lg:py-20">
-      <div className="mx-auto grid max-w-[1480px] items-center gap-10 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <div className="grid justify-items-start gap-6">
-          <span className="eyebrow text-niebla">Escena 03 · Recorridos 3D</span>
-          <h2 className="display text-[clamp(56px,7.4vw,118px)] text-cal">
-            Entra antes de que <span style={{ color: 'var(--totora)' }}>exista</span>
-          </h2>
-          <p className="max-w-[42ch] text-lg text-niebla">
-            Convierto planos en departamentos que se pueden recorrer desde el celular. Este edificio es inventado: entra y camina
-            por dentro.
-          </p>
-          <a className="btn" href="/inmobiliarias/">
-            Ver para inmobiliarias <span aria-hidden="true">→</span>
+    <section id="recorridos" className="mundo-noche escena-recorridos gutter">
+      <span className="eyebrow escena-recorridos-etiqueta">Escena 03 · Recorridos 3D</span>
+      <Edificio enlace={ENLACE} className="escena-recorridos-edificio" />
+      <div className="escena-recorridos-texto">
+        <h2 className="display">
+          Entra antes <br />
+          de que <span>exista</span>
+        </h2>
+        <p>Convierto planos en departamentos que se pueden recorrer desde el celular. Este edificio es inventado: entra y camina por dentro.</p>
+        <div className="escena-recorridos-botones">
+          <a className="btn" href={ENLACE}>
+            Entrar al recorrido 3D <span aria-hidden="true">→</span>
           </a>
+          <a className="btn btn-ghost" href="/inmobiliarias/">
+            Ver para inmobiliarias
+          </a>
+          <Pisos volver="/" />
         </div>
-        <PortadaRecorrido volver="/" />
       </div>
     </section>
   )

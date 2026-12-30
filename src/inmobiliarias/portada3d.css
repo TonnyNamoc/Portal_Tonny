@@ -1,32 +1,35 @@
 /* Portada del recorrido 3D: el edificio recortado sobre el fondo de la página. La usan /inmobiliarias y el portafolio. */
-.portada-3d {
+.portada-3d,
+.escena-recorridos {
   --p3d-texto: var(--cal, #1a1714);
   --p3d-fondo: var(--noche, #f5f0e7);
   --p3d-suave: var(--niebla, #655d52);
+}
+.portada-3d {
   display: grid;
   justify-items: center;
   gap: 20px;
 }
-.portada-3d-edificio {
+.edificio-3d {
   position: relative;
   display: block;
   width: min(100%, 78svh);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.portada-3d-edificio:hover {
+.edificio-3d:hover {
   transform: scale(1.015);
 }
-.portada-3d-edificio img {
+.edificio-3d img {
   display: block;
   width: 100%;
   height: auto;
 }
-.portada-3d-edificio .portada-3d-techo {
+.edificio-3d .edificio-3d-techo {
   position: absolute;
   inset: 0;
   transition: transform 1.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease 0.35s;
 }
-.portada-3d.esta-abierta .portada-3d-techo {
+.edificio-3d.esta-abierto .edificio-3d-techo {
   transform: translateY(-20%);
   opacity: 0;
 }
@@ -76,8 +79,8 @@
   border-color: var(--p3d-texto);
 }
 @media (prefers-reduced-motion: reduce) {
-  .portada-3d-edificio,
-  .portada-3d-edificio .portada-3d-techo {
+  .edificio-3d,
+  .edificio-3d .edificio-3d-techo {
     transition: none;
   }
 }

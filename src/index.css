@@ -1533,3 +1533,101 @@ html.quieto :is(.flotar, .marquee-track, .panel-flota, .scroll-hint) {
     bottom: max(20px, env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ================================================================
+   Escena Recorridos: un solo color fuerte y el edificio saliendo por detrás del título.
+   En Cine va en azul Pacífico; en Gala conserva el marfil.
+   ================================================================ */
+.escena-recorridos {
+  --escena-fondo: #1b3fbf;
+  --escena-acento: var(--totora);
+  --p3d-suave: var(--cal);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  padding-top: 60px;
+  padding-bottom: 24px;
+  overflow: hidden;
+  background-color: var(--escena-fondo);
+}
+.escena-recorridos-etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.edificio-3d.escena-recorridos-edificio {
+  width: min(92vw, 78svh);
+  /* La base se pierde en el color, así el título se lee sin tapar el departamento */
+  -webkit-mask-image: linear-gradient(to bottom, #000 46%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 46%, transparent 74%);
+}
+.escena-recorridos-texto {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-top: max(-48vw, -41svh);
+  text-align: center;
+  pointer-events: none;
+}
+.escena-recorridos-texto a {
+  pointer-events: auto;
+}
+.escena-recorridos h2 {
+  font-size: min(15vw, 19svh);
+  color: var(--cal);
+}
+.escena-recorridos h2 span {
+  color: var(--escena-acento);
+}
+.escena-recorridos p {
+  max-width: 58ch;
+  font-size: 17px;
+  color: var(--cal);
+}
+.escena-recorridos-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.escena-recorridos .btn-ghost {
+  color: var(--cal);
+}
+html:not([data-modo='gala']) .escena-recorridos .portada-3d-pisos a {
+  border-radius: 999px;
+}
+.escena-recorridos .portada-3d-pisos {
+  margin-left: 8px;
+}
+/* Sobre un color fuerte, la mezcla "difference" de la cabecera daría amarillo */
+html:not([data-modo='gala']) .header.sobre-color {
+  mix-blend-mode: normal;
+}
+[data-modo='gala'] .escena-recorridos {
+  --escena-fondo: var(--noche);
+  --escena-acento: var(--oro);
+}
+[data-modo='gala'] .escena-recorridos h2 {
+  font-size: min(13vw, 17svh);
+}
+@media (max-width: 639px) {
+  .edificio-3d.escena-recorridos-edificio {
+    width: 112vw;
+  }
+  .escena-recorridos-texto {
+    margin-top: -58vw;
+  }
+  .escena-recorridos h2 {
+    font-size: 17.5vw;
+  }
+}
+[data-modo='gala'] .escena-recorridos .btn-ghost {
+  background: var(--noche);
+}

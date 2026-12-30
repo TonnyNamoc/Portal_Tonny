@@ -61,7 +61,7 @@ export default function Pagina() {
               <IconoWhatsApp /> Conversemos por WhatsApp
             </a>
           </div>
-          <PortadaRecorrido volver="/inmobiliarias/" />
+          <PortadaRecorrido />
         </section>
 
         <section className="tinta">

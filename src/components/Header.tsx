@@ -66,7 +66,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header gutter ${oculto ? 'is-oculto' : ''}`}>
+      <header className={`header gutter ${oculto ? 'is-oculto' : ''} ${activa === 'recorridos' ? 'sobre-color' : ''}`}>
         <a href="#inicio" onClick={ir('inicio')} aria-label="Ir al inicio" className="justify-self-start">
           <Monograma size={38} encendidos={encendidos} />
         </a>
