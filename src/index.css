@@ -711,6 +711,41 @@ button:focus-visible {
   background: linear-gradient(to top, rgba(14, 18, 24, 0.97) 0%, rgba(14, 18, 24, 0.93) 58%, transparent 100%);
 }
 
+/* Certificados: círculo completo, con los datos del de arriba dentro del disco */
+.cert-info {
+  top: 50%;
+  width: calc(var(--R) * 0.94);
+  transform: translate(-50%, -50%);
+}
+.cert-info .cert-titulo {
+  font-size: clamp(18px, calc(var(--R) * 0.105), 38px);
+  text-wrap: balance;
+}
+/* Registrada para que el tamaño cambie con suavidad sin afectar al giro */
+@property --crece {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+.cert-carta {
+  transition: --crece 0.6s var(--ease-revelar), opacity 0.6s var(--ease-revelar);
+  opacity: 0.8;
+}
+.cert-carta.es-activa {
+  --crece: 1.14;
+  z-index: 1;
+}
+.cert-carta.es-activa,
+.cert-carta:hover {
+  opacity: 1;
+}
+@media (max-width: 639px) {
+  /* En el disco pequeño solo entra el título */
+  .cert-dial text,
+  .cert-datos {
+    display: none;
+  }
+}
 /* Dial de la rueda de certificados */
 .cert-dial {
   box-shadow: inset 0 1px 0 rgb(var(--cal-rgb) / 0.08), 0 -20px 60px rgba(0, 0, 0, 0.5);
@@ -1426,9 +1461,10 @@ html.quieto :is(.flotar, .marquee-track, .panel-flota, .scroll-hint) {
   opacity: 1;
 }
 [data-modo='gala'] .cert-info {
-  inset: 0;
-  align-content: center;
-  padding-inline: 0;
+  width: calc(var(--R) * 1.4);
+}
+[data-modo='gala'] .cert-carta.es-activa {
+  --crece: 1;
 }
 [data-modo='gala'] .cert-titulo {
   max-width: min(15ch, calc(var(--R) * 2 - var(--ch) - 40px));
