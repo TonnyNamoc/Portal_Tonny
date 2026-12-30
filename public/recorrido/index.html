@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Edificio de muestra: recorrido 3D</title>
+<meta name="description" content="Recorrido 3D de un edificio inventado: gíralo, elige un piso y camina por el departamento.">
+<meta name="theme-color" content="#e9e1d1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334402f'/%3E%3Cpath d='M9 24V9h14v15M9 14h14M9 19h14' stroke='%23e6c98f' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-modo="carga">
+<main>
+ <div id="escena"><canvas id="lienzo" tabindex="0" aria-label="Edificio de muestra en 3D"></canvas><div id="rotulos"></div><i id="aro"></i></div>
+ <header><h1>Edificio de muestra</h1><p id="lugar" aria-live="polite"></p></header>
+ <button id="volver" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg><span>Ver el edificio</span></button>
+ <p id="pista"></p>
+ <div id="palanca" aria-hidden="true"><i></i></div>
+ <footer><div id="pisos" role="group" aria-label="Pisos"></div><button id="caminar" type="button">Caminar por dentro</button><nav id="ambientes" aria-label="Ambientes"></nav></footer>
+ <div id="carga"><div><strong>Edificio de muestra</strong><p id="cargaTexto">Preparando el recorrido 3D</p><div id="riel"><i id="barra"></i></div></div></div>
+ <a id="salir" target="_top" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>Volver</a>
+</main>
+<script src="recorrido.js" defer></script>
+</body>
+</html>

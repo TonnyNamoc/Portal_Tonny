@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# Portafolio de Tonny Namoc
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mi portafolio web, con un recorrido 3D de muestra y una página para inmobiliarias.
 
-Currently, two official plugins are available:
+**En línea:** https://portal-tonny-io5q.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Qué hay
 
-## React Compiler
+- **Portafolio** (`/`): proyectos, webs, habilidades, certificados y contacto. Tiene dos estilos, Cine y Gala.
+- **Página para inmobiliarias** (`/inmobiliarias/`): recorridos 3D, páginas web y sistemas a medida.
+- **Recorrido 3D** (`/recorrido/index.html`): un edificio inventado que se puede girar, abrir por pisos y caminar por dentro.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the Oxlint configuration
+React, TypeScript, Vite, Tailwind CSS y GSAP. El recorrido 3D usa three.js.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Cómo correrlo
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`npm run build` genera la versión publicable en `dist/` y `npm run lint` revisa el código.
+
+## Dónde está cada cosa
+
+- `src/lib/data.ts`: textos, proyectos y datos de contacto.
+- `src/scenes/`: las secciones del portafolio.
+- `src/inmobiliarias/`: la página para inmobiliarias.
+- `public/recorrido/`: el recorrido 3D ya compilado, con las licencias de lo que usa.
+
+El recorrido acepta `?piso=1`, `2` o `3` para abrir en un piso, y `?volver=/ruta` para mostrar el botón de regreso.

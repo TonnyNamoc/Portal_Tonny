@@ -3,8 +3,9 @@
 export const SECCIONES = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'perfil', label: 'Perfil' },
-  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'recorridos', label: 'Recorridos 3D' },
   { id: 'webs', label: 'Webs' },
+  { id: 'proyectos', label: 'Proyectos' },
   { id: 'habilidades', label: 'Habilidades' },
   { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'certificados', label: 'Certificados' },
@@ -155,6 +156,8 @@ export const CONTACTO = {
   correo: 'tonny.namoc@tecsup.edu.pe',
   telefono: '+51 983 415 509',
   telefonoHref: 'tel:+51983415509',
+  /** Abre un chat de WhatsApp; se le puede añadir ?text=… */
+  whatsapp: 'https://wa.me/51983415509',
   ciudad: 'Trujillo, Perú',
   linkedin: 'https://www.linkedin.com/in/tonny-namoc-b31107415',
   cv: '/CV-Tonny-Namoc.pdf',

@@ -1510,3 +1510,26 @@ html.quieto :is(.flotar, .marquee-track, .panel-flota, .scroll-hint) {
   color: #fff;
   mix-blend-mode: difference;
 }
+
+/* ================================================================
+   Celular: cabecera limpia y sin botones flotantes sobre el contenido
+   ================================================================ */
+@media (max-width: 639px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    transition: transform 0.35s var(--ease-ui);
+  }
+  .header.is-oculto:not(:focus-within) {
+    transform: translateY(-110%);
+  }
+  /* El selector de modo sigue dentro del menú */
+  .header .modo-cabecera {
+    display: none;
+  }
+  .terminal-btn:not(.animaciones-btn) {
+    display: none;
+  }
+  .animaciones-btn {
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  }
+}
