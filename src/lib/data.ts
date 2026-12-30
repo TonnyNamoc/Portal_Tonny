@@ -1,17 +1,5 @@
 /** Todo el contenido del portafolio en un solo lugar. */
 
-export const SECCIONES = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'perfil', label: 'Perfil' },
-  { id: 'recorridos', label: 'Recorridos 3D' },
-  { id: 'webs', label: 'Webs' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'habilidades', label: 'Habilidades' },
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'certificados', label: 'Certificados' },
-  { id: 'contacto', label: 'Contacto' },
-]
-
 export const FRASE = 'Código con intención. Diseño con detalle.'
 
 export interface Proyecto {
@@ -27,6 +15,8 @@ export interface Proyecto {
   participacion?: boolean
   /** true mientras el repositorio no sea público */
   codigoPrivado: boolean
+  /** Ponlo en true cuando el proyecto tenga capturas, video o un enlace que mostrar */
+  visible: boolean
   enlace?: string
 }
 
@@ -43,6 +33,7 @@ export const PROYECTOS: Proyecto[] = [
       'Acceso a datos con Entity Framework Core sobre SQL Server',
     ],
     codigoPrivado: true,
+    visible: false,
   },
   {
     titulo: 'Data Warehouse y BI',
@@ -56,6 +47,7 @@ export const PROYECTOS: Proyecto[] = [
       'Dashboards de indicadores de ventas',
     ],
     codigoPrivado: true,
+    visible: false,
   },
   {
     titulo: 'Le Peruparfum',
@@ -65,6 +57,7 @@ export const PROYECTOS: Proyecto[] = [
     queEs: 'Tienda en línea con panel administrativo y pagos en línea.',
     hice: ['Arquitectura MVC en Laravel', 'Panel administrativo de productos', 'Pasarela de pagos con Stripe'],
     codigoPrivado: true,
+    visible: false,
   },
   {
     titulo: 'Chakray',
@@ -75,8 +68,29 @@ export const PROYECTOS: Proyecto[] = [
     hice: ['Diseño del modelo de negocio', 'Arquitectura tecnológica', 'Infraestructura en la nube'],
     participacion: true,
     codigoPrivado: true,
+    visible: false,
   },
 ]
+
+export const PROYECTOS_VISIBLES = PROYECTOS.filter((p) => p.visible)
+
+const TODAS_LAS_SECCIONES = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'perfil', label: 'Perfil' },
+  { id: 'recorridos', label: 'Recorridos 3D' },
+  { id: 'webs', label: 'Webs' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'habilidades', label: 'Habilidades' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'certificados', label: 'Certificados' },
+  { id: 'contacto', label: 'Contacto' },
+]
+
+/** Las secciones que se ven, en orden. Proyectos solo aparece cuando hay alguno para mostrar. */
+export const SECCIONES = TODAS_LAS_SECCIONES.filter((s) => s.id !== 'proyectos' || PROYECTOS_VISIBLES.length > 0)
+
+/** Número de escena con dos cifras, según las secciones que se ven */
+export const escena = (id: string) => String(SECCIONES.findIndex((s) => s.id === id) + 1).padStart(2, '0')
 
 /** Webs de clientes hechas con Shanty Studios */
 export const WEBS = [
@@ -130,7 +144,7 @@ export const SOBRE_MI: { categoria: string; valor: string; logo?: string; detall
 ]
 
 export const CIFRAS = [
-  { valor: 4, etiqueta: 'Proyectos' },
+  { valor: WEBS.length, etiqueta: 'Webs publicadas' },
   { valor: 4, etiqueta: 'Cursos' },
   { valor: 2023, etiqueta: 'Desde' },
 ]

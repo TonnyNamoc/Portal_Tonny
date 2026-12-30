@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Panel from '../components/Panel'
-import { CERTIFICADOS } from '../lib/data'
+import { CERTIFICADOS, escena } from '../lib/data'
 import { gsap, prefersReducedMotion, ScrollTrigger, MOV, MODO } from '../lib/motion'
 
 // En Gala la rueda es un círculo completo y limpio, a la vista entera
@@ -210,7 +210,7 @@ export default function Certificados() {
     <section id="certificados" ref={root} className="mundo-noche relative overflow-hidden pt-28 md:pt-40">
       <div className="mx-auto grid max-w-[1400px] items-end gap-8 gutter lg:grid-cols-[1fr_auto]">
         <div className="grid gap-6">
-          <span className="eyebrow text-niebla">Escena 08 · Certificados</span>
+          <span className="eyebrow text-niebla">Escena {escena('certificados')} · Certificados</span>
           <h2 className="display text-[clamp(64px,10vw,160px)] leading-[0.85] text-cal">
             <span className="block overflow-hidden">
               <span className="cert-linea block">Sigo</span>

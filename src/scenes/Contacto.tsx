@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Candado } from '../components/SalaEdicion'
 import Monograma from '../components/Monograma'
 import RollLink from '../components/RollLink'
-import { CONTACTO, SECCIONES } from '../lib/data'
+import { CONTACTO, SECCIONES, escena } from '../lib/data'
 import LogoMarquee from '../components/LogoMarquee'
 import { gsap, scrollToId, MOV } from '../lib/motion'
 
@@ -86,7 +86,7 @@ export default function Contacto() {
 
         <div className="grid content-center gap-8 lg:pl-10">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className="eyebrow text-niebla">Escena 09 · Contacto</span>
+            <span className="eyebrow text-niebla">Escena {escena('contacto')} · Contacto</span>
             {CONTACTO.disponible && (
               <span className="disponible">
                 <i className="punto-vivo" aria-hidden="true" />

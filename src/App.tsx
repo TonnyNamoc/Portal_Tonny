@@ -13,6 +13,7 @@ import Habilidades from './scenes/Habilidades'
 import SobreMi from './scenes/SobreMi'
 import Certificados from './scenes/Certificados'
 import Contacto from './scenes/Contacto'
+import { PROYECTOS_VISIBLES } from './lib/data'
 import { MODO, ScrollTrigger, startSmoothScroll } from './lib/motion'
 
 export default function App() {
@@ -54,7 +55,7 @@ export default function App() {
         <Perfil />
         <Recorridos />
         <WebsShanty />
-        <Proyectos />
+        {PROYECTOS_VISIBLES.length > 0 && <Proyectos />}
         <Habilidades />
         <SobreMi />
         <Certificados />

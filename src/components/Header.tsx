@@ -35,16 +35,17 @@ export default function Header() {
     return () => window.removeEventListener('scroll', alMover)
   }, [])
 
-  // Sección activa según el scroll
+  // Sección activa: la última que ya cruzó el centro de la pantalla. Así también acierta en las escenas fijas largas
   useEffect(() => {
-    const triggers = SECCIONES.map(({ id }) =>
-      ScrollTrigger.create({
-        trigger: `#${id}`,
-        start: 'top center',
-        end: 'bottom center',
-        onToggle: (self) => self.isActive && setActiva(id),
-      })
-    )
+    const triggers: ScrollTrigger[] = []
+    const medir = () => {
+      const y = window.scrollY
+      const pasadas = triggers.filter((t) => t.start <= y).length
+      setActiva(SECCIONES[Math.max(0, pasadas - 1)].id)
+    }
+    SECCIONES.forEach(({ id }) => {
+      triggers.push(ScrollTrigger.create({ trigger: `#${id}`, start: 'top center', end: 'max', onToggle: medir, onRefresh: medir }))
+    })
     return () => triggers.forEach((t) => t.kill())
   }, [])
 

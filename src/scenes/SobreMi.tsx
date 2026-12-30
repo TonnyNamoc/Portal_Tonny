@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { CIFRAS, SOBRE_MI } from '../lib/data'
+import { CIFRAS, SOBRE_MI, escena } from '../lib/data'
 import { gsap, MOV } from '../lib/motion'
 import LogoRevelar from '../components/LogoRevelar'
 
@@ -54,7 +54,7 @@ export default function SobreMi() {
       <div className="mx-auto grid max-w-[1200px] gap-16">
         <div className="grid gap-6">
           <span className="eyebrow" style={{ color: 'var(--adobe-tinta)' }}>
-            Escena 07 · Sobre mí
+            Escena {escena('sobre-mi')} · Sobre mí
           </span>
           <h2 className="display text-[clamp(52px,9vw,132px)]">
             <span className="block overflow-hidden">
