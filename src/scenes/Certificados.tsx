@@ -3,17 +3,19 @@ import Panel from '../components/Panel'
 import { CERTIFICADOS, escena } from '../lib/data'
 import { gsap, prefersReducedMotion, ScrollTrigger, MOV, MODO } from '../lib/motion'
 
-// En Gala la rueda es un círculo completo y limpio, a la vista entera
-const CIRCULO = MODO === 'gala'
 // La rueda repite los certificados para llenar el círculo
-const VUELTAS = CIRCULO ? 2 : 3
+const VUELTAS = 2
 const RANURAS = CERTIFICADOS.length * VUELTAS
 const PASO = 360 / RANURAS
-const BASE = -2.5 // grados por segundo cuando gira sola (una tarjeta cada ~12 s)
+const BASE = -3.5 // grados por segundo cuando gira sola (una tarjeta cada ~13 s)
+// En Cine las tarjetas se mantienen derechas mientras giran, para que ninguna quede de cabeza
+const DERECHAS = MODO !== 'gala'
+// En Gala el círculo es un poco más pequeño y sereno
+const RADIO_MAX = MODO === 'gala' ? 330 : 420
 
 /**
- * Escena 6 · noche. Los certificados van en una rueda de tarjetas cuyo centro queda debajo
- * de la pantalla. Gira sola, se acelera con el scroll y se puede arrastrar; se detiene con
+ * Escena 6 · noche. Los certificados forman un círculo completo alrededor de un disco con los
+ * datos del que está arriba. Gira sola, se acelera con el scroll y se puede arrastrar; se detiene con
  * el mouse encima. La marca ▲ señala el certificado que está arriba. Un clic lo abre en grande.
  */
 export default function Certificados() {
@@ -35,29 +37,17 @@ export default function Certificados() {
     const medir = () => {
       const vw = window.innerWidth
       const el = escenario.current!
-      if (CIRCULO) {
-        // Círculo completo: el diámetro más una tarjeta tiene que caber en la pantalla
-        const prop = vw < 640 ? 0.56 : 0.62
-        const R = Math.min((vw - 32) / (2 + prop), (window.innerHeight * 0.8) / (2 + prop * (612 / 792)), 330)
-        const cw = R * prop
-        const ch = cw * (612 / 792)
-        const alto = 2 * R + ch + 32
-        el.style.setProperty('--R', `${R}px`)
-        el.style.setProperty('--cw', `${cw}px`)
-        el.style.setProperty('--ch', `${ch}px`)
-        el.style.height = `${alto}px`
-        el.style.setProperty('--cy', `${alto / 2}px`)
-        return
-      }
-      const R = vw < 640 ? vw * 0.95 : Math.min(vw * 0.5, 720)
-      const cw = vw < 640 ? Math.min(R * 0.5, 200) : R * 0.4
+      // El diámetro más una tarjeta tiene que caber entero en la pantalla, junto con los botones
+      const prop = vw < 640 ? 0.56 : 0.62
+      const R = Math.min((vw - 32) / (2 + prop), (window.innerHeight * 0.75) / (2 + prop * (612 / 792)), RADIO_MAX)
+      const cw = R * prop
       const ch = cw * (612 / 792)
-      const alto = R * 0.78 + ch / 2 + 48
+      const alto = 2 * R + ch + 48
       el.style.setProperty('--R', `${R}px`)
       el.style.setProperty('--cw', `${cw}px`)
       el.style.setProperty('--ch', `${ch}px`)
       el.style.height = `${alto}px`
-      el.style.setProperty('--cy', `${alto + R * 0.22}px`)
+      el.style.setProperty('--cy', `${alto / 2}px`)
     }
     medir()
     window.addEventListener('resize', medir)
@@ -73,6 +63,7 @@ export default function Certificados() {
 
     const aplicar = () => {
       rueda.current!.style.transform = `rotate(${g.angulo}deg)`
+      if (DERECHAS) rueda.current!.style.setProperty('--giro', `${g.angulo}deg`)
       dial.current!.style.transform = `rotate(${-g.angulo * 0.5}deg)`
       const ranura = ((Math.round(-g.angulo / PASO) % RANURAS) + RANURAS) % RANURAS
       if (ranura !== g.ranura) {
@@ -111,24 +102,32 @@ export default function Certificados() {
     // Arrastre con mouse o dedo
     const el = escenario.current!
     let x0 = 0
-    let ultimo = 0
+    let y0 = 0
+    let px = 0
+    let py = 0
     let tUltimo = 0
     const down = (e: PointerEvent) => {
       g.arrastrando = true
       g.movido = 0
-      x0 = ultimo = e.clientX
+      x0 = px = e.clientX
+      y0 = py = e.clientY
       tUltimo = performance.now()
     }
     const move = (e: PointerEvent) => {
       if (!g.arrastrando) return
-      const dx = e.clientX - ultimo
       const ahora = performance.now()
-      const R = parseFloat(el.style.getPropertyValue('--R')) || 600
-      const dAng = (dx / R) * (180 / Math.PI)
+      // El giro sigue al dedo alrededor del centro, también en la mitad de abajo
+      const caja = el.getBoundingClientRect()
+      const R = parseFloat(el.style.getPropertyValue('--R')) || 300
+      const rx = px - (caja.left + caja.width / 2)
+      const ry = py - (caja.top + caja.height / 2)
+      const r2 = Math.max(rx * rx + ry * ry, (R * 0.5) ** 2)
+      const dAng = ((rx * (e.clientY - py) - ry * (e.clientX - px)) / r2) * (180 / Math.PI)
       g.angulo += dAng
       g.vel = gsap.utils.clamp(-30, 30, (dAng / Math.max(1, ahora - tUltimo)) * 1000)
-      g.movido = Math.abs(e.clientX - x0)
-      ultimo = e.clientX
+      g.movido = Math.max(g.movido, Math.hypot(e.clientX - x0, e.clientY - y0))
+      px = e.clientX
+      py = e.clientY
       tUltimo = ahora
       aplicar()
     }
@@ -247,7 +246,7 @@ export default function Certificados() {
 
       {/* Escenario de la rueda */}
       <div ref={escenario} className="cert-escenario relative mt-10 touch-pan-y select-none overflow-hidden cursor-grab active:cursor-grabbing" aria-hidden="true">
-        {/* Rueda: el centro queda debajo del borde inferior */}
+        {/* Rueda completa: el centro queda al medio del escenario */}
         <div className="absolute left-1/2" style={{ top: 'var(--cy)' }}>
           <div ref={rueda} className="cert-rueda absolute left-0 top-0" style={{ ['--abre' as string]: 1 }}>
             {Array.from({ length: RANURAS }, (_, i) => {
@@ -270,7 +269,7 @@ export default function Certificados() {
                     height: 'var(--ch)',
                     left: 'calc(var(--cw) / -2)',
                     top: 'calc(var(--ch) / -2)',
-                    transform: `rotate(calc(${i * PASO}deg * var(--abre))) translateY(calc(var(--R) * -1))`,
+                    transform: `rotate(calc(${i * PASO}deg * var(--abre))) translateY(calc(var(--R) * -1)) ${DERECHAS ? `rotate(calc(${-i * PASO}deg * var(--abre) - var(--giro, 0deg))) ` : ''}scale(var(--crece))`,
                   }}
                 >
                   <img src={x.img} alt="" draggable={false} loading="lazy" className="pointer-events-none h-full w-full object-cover" />
@@ -283,10 +282,10 @@ export default function Certificados() {
           <div
             className="cert-dial absolute rounded-full"
             style={{
-              width: 'calc(var(--R) * 1.12)',
-              height: 'calc(var(--R) * 1.12)',
-              left: 'calc(var(--R) * -0.56)',
-              top: 'calc(var(--R) * -0.56)',
+              width: 'calc(var(--R) * 1.22)',
+              height: 'calc(var(--R) * 1.22)',
+              left: 'calc(var(--R) * -0.61)',
+              top: 'calc(var(--R) * -0.61)',
               background: 'radial-gradient(circle at 50% 30%, var(--dial-luz, #222a37), var(--noche-2) 60%)',
             }}
           >
@@ -307,21 +306,21 @@ export default function Certificados() {
         </div>
 
         {/* Marca ▲ y datos del certificado de arriba */}
-        <div className="cert-info pointer-events-none absolute inset-x-0 bottom-5 z-10 grid justify-items-center gap-2 gutter text-center">
+        <div className="cert-info pointer-events-none absolute left-1/2 z-10 grid justify-items-center gap-2 text-center">
           <span className="cert-marca text-[11px]" style={{ color: 'var(--totora)' }}>
             ▲
           </span>
-          <p key={activo} className="cert-titulo display max-w-[24ch] text-[clamp(22px,2.6vw,34px)] leading-none text-cal">
+          <p key={activo} className="cert-titulo display leading-none text-cal">
             {c.titulo}
           </p>
           <p className="cert-datos mono text-[11px] uppercase tracking-[0.14em] text-niebla">
-            {c.emisor} · {c.modalidad} · {c.fecha} · {c.horas} h
+            {c.fecha} · {c.horas} h
           </p>
         </div>
       </div>
 
       {/* Controles */}
-      <div className="cert-controles relative z-10 flex items-center justify-center gap-4 gutter max-sm:justify-end pb-24 pt-6 md:pb-32">
+      <div className="cert-controles relative z-10 flex items-center justify-center gap-4 gutter pb-24 pt-6 md:pb-32">
         <button type="button" className="btn btn-ghost text-cal max-sm:hidden" onClick={() => saltar(-1)} aria-label="Certificado anterior">
           ←
         </button>
