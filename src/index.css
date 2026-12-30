@@ -1693,7 +1693,7 @@ html:not([data-modo='gala']) .header.sobre-color {
 .capa-nombre {
   position: absolute;
   left: 50%;
-  bottom: 8%;
+  top: var(--nombre, 80%);
   translate: -50% 0;
   display: inline-flex;
   align-items: center;
@@ -1721,4 +1721,27 @@ html:not([data-modo='gala']) .header.sobre-color {
 .rec-fondo-techo {
   position: absolute;
   inset: 0;
+}
+/* El nombre va al pie de cada piso, que está a distinta altura dentro del mismo encuadre */
+.capa-piso-1 {
+  --nombre: 84%;
+}
+.capa-piso-2 {
+  --nombre: 71%;
+}
+.capa-piso-3 {
+  --nombre: 57%;
+}
+@media (min-width: 900px) {
+  .capa-nombre {
+    margin-top: 11%;
+  }
+}
+@media (max-width: 899px) {
+  .capa-nombre {
+    left: 80%;
+    min-height: 44px;
+    padding: 6px 16px;
+    font-size: 17px;
+  }
 }

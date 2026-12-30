@@ -1,23 +1,27 @@
 import { useLayoutEffect, useRef } from 'react'
 import Edificio from '../inmobiliarias/Edificio'
 import Pisos from '../inmobiliarias/Pisos'
-import { gsap, MOV, prefersReducedMotion } from '../lib/motion'
+import { gsap, MOV, prefersReducedMotion, ScrollTrigger } from '../lib/motion'
 import '../inmobiliarias/portada3d.css'
 
 const ENLACE = '/recorrido/index.html?volver=/'
 
 /** Capas del edificio, de abajo hacia arriba. Todas comparten el mismo encuadre. */
 const CAPAS = [
-  { id: 'piso-1', piso: 1 },
-  { id: 'piso-2', piso: 2 },
-  { id: 'piso-3', piso: 3 },
-  { id: 'techo', piso: null },
+  { id: 'piso-1', piso: 1, archivo: 'capa-piso-1' },
+  { id: 'piso-2', piso: 2, archivo: 'capa-piso-2' },
+  { id: 'piso-3', piso: 3, archivo: 'capa-piso-3' },
+  { id: 'techo', piso: null, archivo: 'edificio-techo' },
 ]
 
-/** A dónde va cada capa al separarse, en % de su tamaño: en escalera en pantallas anchas y en columna en celular. */
+/** Espacio reservado para el encabezado y el botón final, en px. */
+const ARRIBA = 72
+const ABAJO = 104
+
+/** A dónde va cada capa al separarse, en % de su tamaño (`alto` es lo que ocupa el conjunto abierto): en escalera en pantallas anchas y en columna en celular. */
 const DESTINO = {
-  ancho: { escala: 0.72, x: [-62, 0, 62, 62], y: [14, 2, -10, -46] },
-  movil: { escala: 0.62, x: [0, 0, 0, 0], y: [54, 8, -38, -78] },
+  ancho: { escala: 0.8, alto: 0.7, x: [-76, 0, 76, 76], y: [-7, 0, 8, -34] },
+  movil: { escala: 0.98, alto: 1.48, x: [0, 0, 0, 0], y: [31, 0, -30, -66] },
 }
 
 /**
@@ -39,6 +43,14 @@ export default function Recorridos() {
           const fondo = root.current!.querySelector<HTMLElement>('.rec-fondo')!
           gsap.set('.rec-frente', { paddingTop: fondo.offsetTop })
         }
+        // Al separarse, el conjunto cabe entre el encabezado y el botón, y queda centrado en ese espacio
+        const libre = () => window.innerHeight - ARRIBA - ABAJO
+        const altoPila = () => root.current!.querySelector<HTMLElement>('.rec-pila')!.offsetHeight
+        const escala = () => Math.min(d.escala, libre() / (altoPila() * d.alto))
+        const centrar = () => {
+          const fondo = root.current!.querySelector<HTMLElement>('.rec-fondo')!
+          return ARRIBA + libre() / 2 - (fondo.offsetTop + altoPila() / 2)
+        }
         alinear()
         const capas = gsap.utils.toArray<HTMLElement>('.capa')
         const tl = gsap.timeline({
@@ -51,7 +63,7 @@ export default function Recorridos() {
           .to('.escena-recorridos-texto h2', { opacity: 0, y: 60, duration: 0.14, ease: 'power1.in' }, 0.16)
           .to('.rec-detalle', { autoAlpha: 0, y: 24, duration: 0.1 }, 0.08)
           .to('.rec-fondo', { autoAlpha: 0, duration: 0.02 }, 0.2)
-          .to('.rec-pila', { scale: d.escala, yPercent: 6, duration: 0.3, ease: 'power1.inOut' }, 0.24)
+          .to('.rec-pila', { scale: escala, y: centrar, duration: 0.3, ease: 'power1.inOut' }, 0.24)
         // Primero se levanta el techo; después se abren los pisos
         capas.forEach((el, i) => {
           tl.to(el, { xPercent: d.x[i], yPercent: d.y[i], duration: 0.42, ease: 'power2.inOut' }, 0.3 + (CAPAS.length - 1 - i) * 0.05)
@@ -64,7 +76,13 @@ export default function Recorridos() {
       mm.add(MOV('(min-width: 900px)'), () => montar(DESTINO.ancho))
       mm.add(MOV('(max-width: 899px)'), () => montar(DESTINO.movil))
     }, root)
-    return () => ctx.revert()
+    // Las letras cambian el alto del título: se vuelve a medir cuando terminan de cargar
+    let vivo = true
+    document.fonts.ready.then(() => vivo && ScrollTrigger.refresh())
+    return () => {
+      vivo = false
+      ctx.revert()
+    }
   }, [])
 
   return (
@@ -103,7 +121,7 @@ export default function Recorridos() {
         <div className="rec-frente">
           <div className="rec-pila">
             {CAPAS.map((c) => {
-              const img = <img src={`/recorrido/capa-${c.id}.webp`} alt={c.piso ? `Piso ${c.piso} amoblado, visto desde arriba` : ''} width={1800} height={1810} />
+              const img = <img src={`/recorrido/${c.archivo}.webp`} alt={c.piso ? `Piso ${c.piso} amoblado, visto desde arriba` : ''} width={1800} height={1810} />
               return (
                 <div key={c.id} className={`capa capa-${c.id}`}>
                   {img}
