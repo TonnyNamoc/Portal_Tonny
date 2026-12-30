@@ -1,65 +1,72 @@
-/* Portada del recorrido 3D. La usan /inmobiliarias y el portafolio (modos Cine y Gala). */
-.portada-3d {
+/* Portada del recorrido 3D: el edificio recortado sobre el fondo de la página. La usan /inmobiliarias y el portafolio. */
+.portada-3d,
+.escena-recorridos {
   --p3d-texto: var(--cal, #1a1714);
+  --p3d-fondo: var(--noche, #f5f0e7);
   --p3d-suave: var(--niebla, #655d52);
-  display: grid;
-  gap: 14px;
 }
-.portada-3d-marco {
+.portada-3d {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.edificio-3d {
   position: relative;
   display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
+  width: min(100%, 78svh);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.portada-3d-marco img {
+.edificio-3d:hover {
+  transform: scale(1.015);
+}
+.edificio-3d img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.edificio-3d .edificio-3d-techo {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 1.4s ease;
+  transition: transform 1.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease 0.35s;
 }
-.portada-3d-marco img + img {
+.edificio-3d.esta-abierto .edificio-3d-techo {
+  transform: translateY(-20%);
   opacity: 0;
-}
-.portada-3d.esta-abierta img + img {
-  opacity: 1;
-}
-/* Al pasar el cursor vuelve a verse el edificio */
-@media (hover: hover) {
-  .portada-3d.esta-abierta .portada-3d-marco:hover img + img {
-    opacity: 0;
-  }
-}
-.portada-3d-entrar {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 12px 20px;
-  background: #1a1714;
-  color: #f5f0e7;
-  font: 500 16px/1.2 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
-}
-.portada-3d-marco:hover .portada-3d-entrar {
-  background: #8c692e;
 }
 .portada-3d figcaption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 14px 24px;
   font-size: 16px;
+}
+.portada-3d-entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  background: var(--p3d-texto);
+  color: var(--p3d-fondo);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.portada-3d-entrar:hover {
+  opacity: 0.85;
+}
+.portada-3d-pisos {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--p3d-suave);
 }
-.portada-3d figcaption span {
-  flex: 0 1 auto;
-  margin-right: 2px;
+.portada-3d-pisos > span {
+  margin-right: 4px;
 }
-.portada-3d figcaption a {
+.portada-3d-pisos a {
   display: grid;
   place-items: center;
   width: 44px;
@@ -68,16 +75,12 @@
   color: var(--p3d-texto);
   text-decoration: none;
 }
-.portada-3d figcaption a:hover {
+.portada-3d-pisos a:hover {
   border-color: var(--p3d-texto);
 }
 @media (prefers-reduced-motion: reduce) {
-  .portada-3d-marco img {
+  .edificio-3d,
+  .edificio-3d .edificio-3d-techo {
     transition: none;
-  }
-}
-@media (max-width: 639px) {
-  .portada-3d figcaption span {
-    flex-basis: 100%;
   }
 }
