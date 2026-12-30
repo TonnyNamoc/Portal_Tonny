@@ -8,6 +8,8 @@ const VUELTAS = 2
 const RANURAS = CERTIFICADOS.length * VUELTAS
 const PASO = 360 / RANURAS
 const BASE = -3.5 // grados por segundo cuando gira sola (una tarjeta cada ~13 s)
+// En Cine las tarjetas se mantienen derechas mientras giran, para que ninguna quede de cabeza
+const DERECHAS = MODO !== 'gala'
 // En Gala el círculo es un poco más pequeño y sereno
 const RADIO_MAX = MODO === 'gala' ? 330 : 420
 
@@ -61,6 +63,7 @@ export default function Certificados() {
 
     const aplicar = () => {
       rueda.current!.style.transform = `rotate(${g.angulo}deg)`
+      if (DERECHAS) rueda.current!.style.setProperty('--giro', `${g.angulo}deg`)
       dial.current!.style.transform = `rotate(${-g.angulo * 0.5}deg)`
       const ranura = ((Math.round(-g.angulo / PASO) % RANURAS) + RANURAS) % RANURAS
       if (ranura !== g.ranura) {
@@ -266,7 +269,7 @@ export default function Certificados() {
                     height: 'var(--ch)',
                     left: 'calc(var(--cw) / -2)',
                     top: 'calc(var(--ch) / -2)',
-                    transform: `rotate(calc(${i * PASO}deg * var(--abre))) translateY(calc(var(--R) * -1)) scale(var(--crece))`,
+                    transform: `rotate(calc(${i * PASO}deg * var(--abre))) translateY(calc(var(--R) * -1)) ${DERECHAS ? `rotate(calc(${-i * PASO}deg * var(--abre) - var(--giro, 0deg))) ` : ''}scale(var(--crece))`,
                   }}
                 >
                   <img src={x.img} alt="" draggable={false} loading="lazy" className="pointer-events-none h-full w-full object-cover" />
@@ -279,10 +282,10 @@ export default function Certificados() {
           <div
             className="cert-dial absolute rounded-full"
             style={{
-              width: 'calc(var(--R) * 1.36)',
-              height: 'calc(var(--R) * 1.36)',
-              left: 'calc(var(--R) * -0.68)',
-              top: 'calc(var(--R) * -0.68)',
+              width: 'calc(var(--R) * 1.22)',
+              height: 'calc(var(--R) * 1.22)',
+              left: 'calc(var(--R) * -0.61)',
+              top: 'calc(var(--R) * -0.61)',
               background: 'radial-gradient(circle at 50% 30%, var(--dial-luz, #222a37), var(--noche-2) 60%)',
             }}
           >

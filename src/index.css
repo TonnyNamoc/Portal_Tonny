@@ -714,7 +714,7 @@ button:focus-visible {
 /* Certificados: círculo completo, con los datos del de arriba dentro del disco */
 .cert-info {
   top: 50%;
-  width: calc(var(--R) * 0.94);
+  width: calc(var(--R) * 0.86);
   transform: translate(-50%, -50%);
 }
 .cert-info .cert-titulo {
