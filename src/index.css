@@ -1631,3 +1631,94 @@ html:not([data-modo='gala']) .header.sobre-color {
 [data-modo='gala'] .escena-recorridos .btn-ghost {
   background: var(--noche);
 }
+
+/* Con scroll: el azul es un resplandor que crece detrás del edificio (--luz de 0 a 1) y se apaga al salir */
+.escena-recorridos.con-scroll {
+  --luz: 0.1;
+  height: 100svh;
+  min-height: 560px;
+  background-color: var(--noche);
+}
+.escena-recorridos.con-scroll::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(closest-side, var(--escena-fondo) 0%, var(--escena-fondo) 58%, transparent 100%);
+  opacity: min(1, calc(var(--luz) * 4));
+  transform: scale(calc(0.3 + var(--luz) * 1.25));
+  pointer-events: none;
+}
+.escena-recorridos.con-scroll > * {
+  position: relative;
+}
+.escena-recorridos.con-scroll > .escena-recorridos-etiqueta {
+  position: absolute;
+}
+.rec-fondo img,
+.capa img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rec-fondo.escena-recorridos-edificio {
+  width: min(92vw, 78svh);
+  -webkit-mask-image: linear-gradient(to bottom, #000 46%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 46%, transparent 74%);
+}
+.rec-detalle {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.escena-recorridos.con-scroll > .rec-frente {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  padding-top: 60px;
+  visibility: hidden;
+}
+.rec-pila {
+  position: relative;
+  width: min(92vw, 78svh);
+  aspect-ratio: 1800 / 1810;
+}
+.capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.capa-nombre {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--noche);
+  color: var(--cal);
+  font-size: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.rec-cierre {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 639px) {
+  .rec-fondo.escena-recorridos-edificio,
+  .rec-pila {
+    width: 112vw;
+  }
+}
+.rec-fondo-techo {
+  position: absolute;
+  inset: 0;
+}
