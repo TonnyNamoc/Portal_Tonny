@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import BloquesTransicion from '../components/BloquesTransicion'
 import Panel from '../components/Panel'
 import { CERTIFICADOS, escena } from '../lib/data'
 import { gsap, prefersReducedMotion, ScrollTrigger, MOV, MODO } from '../lib/motion'
@@ -206,6 +207,8 @@ export default function Certificados() {
   const textoDial = `CERTIFICADOS · ${totalHoras} HORAS · PLATZI · SIGO APRENDIENDO · `
 
   return (
+    <>
+    <BloquesTransicion hacia="noche" />
     <section id="certificados" ref={root} className="mundo-noche relative overflow-hidden pt-28 md:pt-40">
       <div className="mx-auto grid max-w-[1400px] items-end gap-8 gutter lg:grid-cols-[1fr_auto]">
         <div className="grid gap-6">
@@ -362,5 +365,6 @@ export default function Certificados() {
         )}
       </Panel>
     </section>
+    </>
   )
 }

@@ -32,6 +32,8 @@ export default function WebsShanty() {
           .to(t, { x: () => distancia() }, 0)
           .fromTo('.webs-titulo', { xPercent: -30 }, { xPercent: 0 }, 0)
           .fromTo('.webs-marca', { left: '100%' }, { left: '0%' }, 0)
+          // Al final se apagan el título y la barra, para que no queden cortados en el paso a Habilidades
+          .to('.webs-titulo, .webs-barra', { opacity: 0, duration: 0.1 }, 0.4)
       })
       mm.add(QUIETO('(max-width: 1023px)'), () => {
         gsap.utils.toArray<HTMLElement>('.webs-item').forEach((el) =>
@@ -116,7 +118,7 @@ export default function WebsShanty() {
       </div>
 
       {/* Barra de avance: la marca va de derecha a izquierda */}
-      <div className="eje absolute inset-x-0 bottom-8 z-10 hidden gutter lg:block" aria-hidden="true">
+      <div className="webs-barra eje absolute inset-x-0 bottom-8 z-10 hidden gutter lg:block" aria-hidden="true">
         <div className="relative border-t border-white/20">
           <span className="webs-marca absolute -top-[5px] h-[9px] w-[9px] -translate-x-1/2 rounded-full" style={{ background: 'var(--totora)' }} />
         </div>

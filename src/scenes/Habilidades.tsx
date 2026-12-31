@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { APRENDIENDO, HABILIDADES, PROYECTOS_VISIBLES } from '../lib/data'
+import BloquesTransicion from '../components/BloquesTransicion'
 import LogoMarquee from '../components/LogoMarquee'
 import { gsap, MOV } from '../lib/motion'
 
@@ -16,7 +17,7 @@ function UsadoEn({ en }: { en: string[] }) {
 }
 
 /**
- * Escena 4 · adobe. Entra con wipe diagonal y se fija: una tecnología a la vez en grande,
+ * Escena 4 · adobe. Entra bloque a bloque desde la noche y se fija: una tecnología a la vez en grande,
  * ficha a la izquierda y stepper vertical. En móvil, lista simple.
  */
 export default function Habilidades() {
@@ -26,13 +27,6 @@ export default function Habilidades() {
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
-      mm.add(MOV(), () => {
-        gsap.fromTo(
-          root.current,
-          { '--p': 0 },
-          { '--p': 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top top', scrub: true } }
-        )
-      })
       mm.add(MOV('(min-width: 1024px)'), () => {
         const items = gsap.utils.toArray<HTMLElement>('.hab-item')
         gsap.set(items.slice(1), { opacity: 0, scale: 0.85, filter: 'blur(14px)' })
@@ -59,7 +53,9 @@ export default function Habilidades() {
   const h = HABILIDADES[activa]
 
   return (
-    <section id="habilidades" ref={root} className="mundo-adobe wipe-in relative">
+    <>
+    <BloquesTransicion hacia="crema" />
+    <section id="habilidades" ref={root} className="mundo-adobe relative">
       <div className="hab-stage relative overflow-hidden lg:h-[100svh]">
         <h2 className="display outline-text pointer-events-none absolute inset-x-0 top-[8%] select-none whitespace-nowrap text-center text-[18vw] text-adobe-sombra hidden lg:block" aria-hidden="true">
           Habilidades
@@ -138,5 +134,6 @@ export default function Habilidades() {
         </div>
       </div>
     </section>
+    </>
   )
 }
