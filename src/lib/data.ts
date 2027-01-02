@@ -92,11 +92,11 @@ export const SECCIONES = TODAS_LAS_SECCIONES.filter((s) => s.id !== 'proyectos' 
 /** Número de escena con dos cifras, según las secciones que se ven */
 export const escena = (id: string) => String(SECCIONES.findIndex((s) => s.id === id) + 1).padStart(2, '0')
 
-/** Webs de clientes hechas con Shanty Studios. `foco` es la parte de la captura que se ve en los lentes del inicio */
+/** Webs de clientes hechas con Shanty Studios. `lente` es el recorrido en video que se ve en los lentes del inicio (.mp4 y su primera imagen .webp) */
 export const WEBS = [
-  { nombre: 'ZUNBE', rubro: 'Miel 100% pura', img: '/img/webs/zunbe.webp', foco: '50% 50%', url: 'https://new-version-zumbee.vercel.app/' },
-  { nombre: 'Evergold', rubro: 'Joyería fina', img: '/img/webs/evergold.webp', foco: '8% 50%', url: 'https://evergold-lime.vercel.app/' },
-  { nombre: 'KOVA', rubro: 'Tecnología y gadgets', img: '/img/webs/kova.webp', foco: '62% 50%', url: 'https://kova-andy-pro.vercel.app/' },
+  { nombre: 'ZUNBE', rubro: 'Miel 100% pura', img: '/img/webs/zunbe.webp', lente: '/video/lente/zunbe', url: 'https://new-version-zumbee.vercel.app/' },
+  { nombre: 'Evergold', rubro: 'Joyería fina', img: '/img/webs/evergold.webp', lente: '/video/lente/evergold', url: 'https://evergold-lime.vercel.app/' },
+  { nombre: 'KOVA', rubro: 'Tecnología y gadgets', img: '/img/webs/kova.webp', lente: '/video/lente/kova', url: 'https://kova-andy-pro.vercel.app/' },
 ]
 
 /** Videos de la sala secreta de edición */
