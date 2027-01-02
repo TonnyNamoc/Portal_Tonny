@@ -5,6 +5,7 @@ import Terminal from './components/Terminal'
 import SalaEdicion from './components/SalaEdicion'
 import BotonAnimaciones from './components/BotonAnimaciones'
 import Hero from './scenes/Hero'
+import HeroGala from './scenes/HeroGala'
 import Perfil from './scenes/Perfil'
 import Proyectos from './scenes/Proyectos'
 import Recorridos from './scenes/Recorridos'
@@ -51,7 +52,7 @@ export default function App() {
       {!listo && <Loader onDone={alTerminar} />}
       <Header />
       <main>
-        <Hero listo={listo} />
+        {MODO === 'gala' ? <HeroGala /> : <Hero listo={listo} />}
         <Perfil />
         <Recorridos />
         <WebsShanty />
