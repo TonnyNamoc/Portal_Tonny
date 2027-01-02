@@ -567,14 +567,6 @@ button:focus-visible {
   --p: 1;
   clip-path: polygon(0% calc(100% * (1 - var(--p) * 1.2)), 100% calc(100% * (1 - var(--p) * 1.8)), 100% 100%, 0% 100%);
 }
-/* Video de código del inicio */
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .compilando {
   color: var(--pacifico);
 }
@@ -706,9 +698,157 @@ button:focus-visible {
   }
 }
 
-/* Firma del inicio: nombre y rol sobre el video, con un velo para que se lea */
-.hero-firma {
-  background: linear-gradient(to top, rgba(14, 18, 24, 0.97) 0%, rgba(14, 18, 24, 0.93) 58%, transparent 100%);
+/* ---------- Inicio: la silueta con lentes, de cerca ---------- */
+.ini {
+  /* --alto-nombre: lo que mide el nombre; --gafas: ancho de la montura, lo que quepa entre la cabecera y el nombre */
+  --alto-nombre: 13.6vw;
+  --pie: 146px;
+  --gafas: min(54vw, calc((100svh - var(--pie) - var(--alto-nombre) - 168px) * 2.55));
+  height: 100svh;
+  min-height: 560px;
+}
+.ini-figura {
+  position: absolute;
+  inset: 76px 0 calc(var(--pie) + var(--alto-nombre) + 20px);
+  display: grid;
+  place-items: center;
+  padding-bottom: 40px;
+}
+/* La silueta se apaga hacia abajo, para que no se corte en línea recta al pasar a Perfil */
+.ini::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--pie) + 60px);
+  background: linear-gradient(to top, var(--noche) 4%, transparent);
+  pointer-events: none;
+}
+.ini-nombre,
+.ini-pie {
+  z-index: 1;
+}
+.ini-camara {
+  position: relative;
+  width: var(--gafas);
+}
+.ini-silueta {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ini-cuerpo {
+  fill: #1f2530;
+  stroke: var(--pacifico);
+  stroke-width: 4;
+}
+.ini-camisa {
+  fill: #333f4e;
+}
+.ini-montura {
+  fill: #06080b;
+}
+.ini-luna {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  container-type: size;
+  background: #0b1230;
+}
+.ini-codigo {
+  padding-left: 14cqw;
+  font-size: 11.4cqw;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: nowrap;
+  color: var(--cal);
+}
+.ini-codigo.sube {
+  animation: ini-sube 16s linear infinite;
+}
+@keyframes ini-sube {
+  to {
+    transform: translateY(-50%);
+  }
+}
+.ini-k {
+  color: #7fa6ff;
+}
+.ini-t {
+  color: var(--totora);
+}
+/* Cada web entra desde abajo sobre la anterior, como si alguien pasara la página */
+.ini-web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0 0 0);
+}
+.ini-web.sale {
+  clip-path: none;
+}
+.ini-web.es-actual {
+  z-index: 1;
+  clip-path: none;
+  animation: ini-web 0.9s var(--ease-escena);
+}
+@keyframes ini-web {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(18%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.animar-forzado) .ini-web.es-actual {
+    animation: none;
+  }
+}
+.ini-etiqueta {
+  position: absolute;
+  top: calc(100% + 18px);
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: 500;
+  color: var(--cal);
+}
+.ini-nombre {
+  position: absolute;
+  inset: auto 0 var(--pie);
+  display: flex;
+  justify-content: center;
+  gap: 0.13em;
+  font-size: 18.4vw;
+  line-height: 0.74;
+  color: var(--cal);
+}
+.ini-palabra {
+  display: inline-flex;
+  overflow: hidden;
+}
+.ini-letra {
+  display: inline-block;
+}
+.ini-verde {
+  color: var(--totora);
+}
+.ini-pie {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--pie);
+  display: flex;
+  /* Arriba de la franja: debajo queda libre el botón de la terminal */
+  align-items: flex-start;
+  padding-top: 24px;
+  justify-content: space-between;
+  gap: 24px;
+}
+.ini-pie p {
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--cal);
 }
 
 /* Certificados: círculo completo, con los datos del de arriba dentro del disco */
@@ -1388,9 +1528,6 @@ html.quieto :is(.flotar, .marquee-track, .panel-flota, .scroll-hint) {
     font-size: 16.5vw;
   }
 }
-[data-modo='gala'] .hero-firma {
-  background: linear-gradient(to top, rgb(var(--noche-rgb) / 0.97) 0%, rgb(var(--noche-rgb) / 0.93) 58%, transparent 100%);
-}
 [data-modo='gala'] .linea-contenedor {
   opacity: 0.55;
 }
@@ -1500,9 +1637,6 @@ html.quieto :is(.flotar, .marquee-track, .panel-flota, .scroll-hint) {
   color: var(--cal);
 }
 /* En Gala los lentes van sin el video de código: cristal negro con un destello dorado que cruza despacio */
-[data-modo='gala'] .hero-lente > * {
-  display: none;
-}
 [data-modo='gala'] .hero-lente {
   background-color: #0b0a09;
   background-image: linear-gradient(112deg, transparent 48.4%, rgb(196 164 108 / 0.18) 49.3%, rgb(236 214 170 / 0.6) 50%, rgb(196 164 108 / 0.18) 50.7%, transparent 51.6%);
@@ -1786,4 +1920,32 @@ html:not([data-modo='gala']) .header.sobre-color {
 #webs,
 #sobre-mi {
   background-position: 0 100%;
+}
+
+/* Inicio en celular: el nombre en dos líneas */
+@media (max-width: 767px) and (orientation: portrait) {
+  .ini {
+    --alto-nombre: 50vw;
+    --pie: 176px;
+    --gafas: min(88vw, calc((100svh - var(--pie) - var(--alto-nombre) - 150px) * 2.5));
+  }
+  .ini-nombre {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.05em;
+    font-size: 33.6vw;
+  }
+  .ini-pie {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 0;
+    gap: 14px;
+  }
+}
+/* Con las animaciones reducidas hay un botón más en la esquina */
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  html:not(.animar-forzado) .ini {
+    --pie: 178px;
+  }
 }
