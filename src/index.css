@@ -1946,6 +1946,6 @@ html:not([data-modo='gala']) .header.sobre-color {
 /* Con las animaciones reducidas hay un botón más en la esquina */
 @media (prefers-reduced-motion: reduce) and (min-width: 768px) {
   html:not(.animar-forzado) .ini {
-    --pie: 178px;
+    --pie: 190px;
   }
 }
