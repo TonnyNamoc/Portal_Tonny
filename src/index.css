@@ -755,20 +755,30 @@ button:focus-visible {
   background: #0b1230;
 }
 .ini-codigo {
-  padding-left: 14cqw;
-  font-size: 11.4cqw;
+  padding-left: 7cqw;
+  font-size: 4.7cqw;
   font-weight: 500;
-  line-height: 1.55;
-  white-space: nowrap;
+  line-height: 1.6;
+  white-space: pre;
   color: var(--cal);
 }
 .ini-codigo.sube {
-  animation: ini-sube 16s linear infinite;
+  animation: ini-sube 34s linear infinite;
 }
 @keyframes ini-sube {
   to {
     transform: translateY(-50%);
   }
+}
+.ini-num {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.5ch;
+  text-align: right;
+  color: rgb(var(--cal-rgb) / 0.28);
+}
+.ini-c {
+  color: #7d879c;
 }
 .ini-k {
   color: #7fa6ff;
@@ -1928,6 +1938,10 @@ html:not([data-modo='gala']) .header.sobre-color {
     --alto-nombre: 50vw;
     --pie: 176px;
     --gafas: min(88vw, calc((100svh - var(--pie) - var(--alto-nombre) - 150px) * 2.5));
+  }
+  .ini-codigo {
+    padding-left: 5cqw;
+    font-size: 5.4cqw;
   }
   .ini-nombre {
     flex-direction: column;

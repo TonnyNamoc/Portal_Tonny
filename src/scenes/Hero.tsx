@@ -3,20 +3,51 @@ import { CONTACTO, WEBS } from '../lib/data'
 import { gsap, MOV, prefersReducedMotion, scrollToId } from '../lib/motion'
 import { CAJA, FIGURA } from '../lib/silueta'
 
-/** Cuánto se queda cada web en la luna derecha, en ms */
+/** Cuánto se queda cada web en la luna derecha si su video no se puede reproducir, en ms */
 const TURNO = 3600
 
-/** Lo que se lee en la luna izquierda; la lista se repite para que suba sin cortes */
-const CODIGO: [string, string][][] = [
-  [['', 'crear('], ['t', 'idea'], ['', ')']],
-  [['', 'git push']],
-  [['k', 'return '], ['', 'web']],
-  [['k', 'const '], ['', 'yo = {']],
-  [['', 'rol: '], ['t', "'dev'"]],
-  [['', 'en: '], ['t', "'Perú'"]],
-  [['', '}']],
-  [['k', 'await '], ['', 'café()']],
-]
+/** Lo que se lee en la luna izquierda. Entre marcas va el color: «k:palabra clave», «t:texto», «c:comentario» */
+const CODIGO = `«c:// tonny.ts»
+«k:const» tonny = {
+  rol: «t:'desarrollador'»,
+  ciudad: «t:'Trujillo'»,
+  disponible: «k:true»,
+}
+
+«c:// de la idea a la web»
+«k:async function» crear(idea) {
+  «k:const» plan = pensar(idea)
+  «k:const» web = disenar(plan)
+
+  «k:for» («k:const» p «k:of» web) {
+    p.velocidad = «t:'alta'»
+    p.celular = «k:true»
+  }
+
+  «k:await» probar(web)
+  «k:return» publicar(web)
+}
+
+«c:// recorrido 3D»
+«k:const» piso = plano.leer()
+escena.add(piso)
+camara.caminar()
+
+crear(«t:'tu idea'»)
+  .then(«t:'hablemos'»)
+`
+  .split('\n')
+  .map((linea) => linea.split(/(«[ktc]:[^»]*»)/).filter(Boolean))
+
+/** Un tramo de código, con su color si lo lleva */
+const tramo = (t: string, i: number) =>
+  t[0] === '«' ? (
+    <span key={i} className={`ini-${t[1]}`}>
+      {t.slice(3, -1)}
+    </span>
+  ) : (
+    t
+  )
 
 /** Coloca un elemento HTML sobre una luna, en % de la montura */
 const sobre = (luna: { x: number; y: number; w: number; h: number }) => {
@@ -38,7 +69,7 @@ const mascara = (trazo: string, c: { x: number; y: number; w: number; h: number 
 
 /**
  * Escena 1 · noche. Tonny de cerca, con lentes: en la luna izquierda sube el código que escribe y en la derecha pasan
- * solas las webs que ya hizo. El nombre va delante.
+ * solos los videos de las webs que ya hizo. El nombre va delante.
  */
 export default function Hero({ listo }: { listo: boolean }) {
   const root = useRef<HTMLElement>(null)
@@ -46,20 +77,41 @@ export default function Hero({ listo }: { listo: boolean }) {
   const [pausa, setPausa] = useState(false)
   const quieto = prefersReducedMotion()
 
-  // Las webs cambian solas; se detienen con el mouse encima o fuera de la pantalla
+  // Cada web se queda lo que dura su video y luego pasa a la siguiente. Se detiene con el mouse encima, fuera de la
+  // pantalla o con la pestaña oculta. Si el navegador no deja reproducir (ahorro de batería), pasan las imágenes.
   useEffect(() => {
-    if (!listo || quieto || pausa) return
+    if (!listo || quieto) return
+    const v = root.current!.querySelectorAll<HTMLVideoElement>('.ini-web')[web]
+    const pasar = () => setWeb((w) => (w + 1) % WEBS.length)
     let visible = true
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+    let reloj = 0
+    const revisar = () => {
+      window.clearTimeout(reloj)
+      if (pausa || !visible || document.hidden) {
+        v.pause()
+        return
+      }
+      v.play().catch((e: DOMException) => {
+        // AbortError: lo pausamos nosotros mientras cargaba
+        if (e.name !== 'AbortError') reloj = window.setTimeout(pasar, TURNO)
+      })
+    }
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      revisar()
+    })
+    if (v.ended) v.currentTime = 0
     io.observe(root.current!)
-    const t = window.setInterval(() => {
-      if (visible && !document.hidden) setWeb((w) => (w + 1) % WEBS.length)
-    }, TURNO)
+    v.addEventListener('ended', pasar)
+    document.addEventListener('visibilitychange', revisar)
     return () => {
       io.disconnect()
-      window.clearInterval(t)
+      window.clearTimeout(reloj)
+      v.pause()
+      v.removeEventListener('ended', pasar)
+      document.removeEventListener('visibilitychange', revisar)
     }
-  }, [listo, quieto, pausa])
+  }, [listo, quieto, pausa, web])
 
   // Entrada: la cámara se aleja un poco, el nombre sube y se encienden las lunas
   useLayoutEffect(() => {
@@ -99,11 +151,8 @@ export default function Hero({ listo }: { listo: boolean }) {
             <div className={`ini-codigo mono ${quieto ? '' : 'sube'}`}>
               {[...CODIGO, ...CODIGO].map((linea, i) => (
                 <p key={i}>
-                  {linea.map(([tipo, texto], j) => (
-                    <span key={j} className={tipo && `ini-${tipo}`}>
-                      {texto}
-                    </span>
-                  ))}
+                  <span className="ini-num">{(i % CODIGO.length) + 1}</span>
+                  {linea.map(tramo)}
                 </p>
               ))}
             </div>
@@ -120,13 +169,17 @@ export default function Hero({ listo }: { listo: boolean }) {
             onPointerLeave={() => setPausa(false)}
           >
             {WEBS.map((x, i) => (
-              <img
+              <video
                 key={x.nombre}
-                src={x.img}
-                alt=""
+                src={`${x.lente}.mp4`}
+                poster={`${x.lente}.webp`}
                 className={`ini-web ${i === web ? 'es-actual' : ''} ${i === (web + WEBS.length - 1) % WEBS.length ? 'sale' : ''}`}
-                style={{ objectPosition: x.foco }}
-                draggable={false}
+                muted
+                playsInline
+                disablePictureInPicture
+                // Solo se descargan el que se ve y el que sigue
+                preload={!quieto && listo && (i === web || i === (web + 1) % WEBS.length) ? 'auto' : 'none'}
+                tabIndex={-1}
               />
             ))}
           </a>
